@@ -27,7 +27,7 @@
   };
   const disc=(x,y,z0,z1,r,material=finish,part='handle-mount')=>extrude(2,z0,z1,Array.from({length:20},(_,i)=>[x+Math.cos(i*Math.PI/10)*r,y+Math.sin(i*Math.PI/10)*r]),material,part);
   const W=config.width||(family==='abrir'?.91:family==='f1'?1.30:.95),H=config.height||1.90,D=config.depth||W;
-  const heightMode=config.heightMode||(H<=1.90?'standard':config.bar===true?'ceiling':'special'),handleType=family==='porta4'?'door-bar':family==='duo-safe'?'pressure-profile':heightMode==='ceiling'&&family!=='flex'?'flat-bar':'small-knob';
+  const heightMode=config.heightMode||(H<=1.90?'standard':config.bar===true?'ceiling':'special'),handleType=family==='porta4'?'door-bar':family==='duo-safe'?'pressure-profile':(heightMode==='ceiling'||(family==='f1'&&config.handleType==='flat-bar'))&&family!=='flex'?'flat-bar':'small-knob';
   // Projected clearance for a protruding pull: its inner grip must not cross the fixed pane.
   // This belongs to the illustrative assembly, not to fabrication or a nominal passage dimension.
   const handleHalfWidth=.016,stopGap=.006;
