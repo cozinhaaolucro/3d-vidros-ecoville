@@ -59,7 +59,7 @@ function updateDescription(){
  const modelDetail=document.querySelector('#details-dialog > p');
  const measures=[item.width,...(f==='canto'?[item.depth]:[]),item.height].map(n=>Math.round(n*1000).toLocaleString('pt-BR')).join(' × ');
  const mode=item.heightMode||(item===DEMO_PROJECTS.t01.items[0]?'ceiling':null);
- const handle=f==='flex'?'puxador pequeno':f==='duo-safe'?'perfis-puxadores':mode==='ceiling'?'puxador barra':mode==='standard'||mode==='special'?'puxador pequeno':null;
+ const handle=f==='flex'?'puxador pequeno':f==='duo-safe'?'perfis-puxadores':(mode==='ceiling'||item.handleType==='flat-bar')?'puxador barra':mode==='standard'||mode==='special'?'puxador pequeno':null;
  modelDetail.textContent=item.label+' · '+measures+' mm. '+(g.description||'Vidro '+g.label.toLowerCase())+(glassThickness?' de '+glassThickness+' mm':'')+', acabamento '+a.label.toLowerCase()+(handle?', '+handle:'')+' e instalação. '+(date?'Valores válidos até '+date+'.':'Valor e validade sob consulta.');
  updatePrice();
 }

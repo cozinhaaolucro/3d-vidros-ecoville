@@ -233,6 +233,18 @@
    for(const face of faces.slice(first)){face.points=face.points.map(([x,y,z])=>[W-z,y,x]);const [nx,ny,nz]=face.normal;face.normal=[-nz,ny,nx];}
   }
   const movingX=family==='f1'?W-.065-motion.shift:W/2;
+  if(family==='f1' && config.mobileSide==='left'){
+   const mirror=([x,y,z])=>[W-x,y,z];
+   for(const face of faces){
+    face.points=face.points.map(mirror).reverse();
+    if(face.normal)face.normal=[-face.normal[0],face.normal[1],face.normal[2]];
+   }
+   for(const line of lines){line.a=mirror(line.a);line.b=mirror(line.b);}
+   openingFocus=mirror([movingX,H*.47,.04]);
+   motion.fixedEdge=W-motion.fixedEdge;
+   motion.handleMax=W-motion.handleMin;
+   delete motion.handleMin;
+  }
   return {family,width:W,depth:family==='canto'?D:0,height:H,faces,lines,selection:chosen,heightMode,handleType,motion,detailFocus:openingFocus||[movingX,H*.47,.04]};
  }
  function tint(hex,amount){
