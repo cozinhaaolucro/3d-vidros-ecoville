@@ -21,6 +21,11 @@ function updatePrice(){
  const included=document.querySelector('.price-label .included');if(included)included.textContent=active().measureNote?'Adaptações sob consulta':contracted&&!isContracted?'Alteração sob confirmação':'Instalação inclusa';
  const validUntil=validity(),expired=!isContracted&&(!validUntil||new Date().toISOString().slice(0,10)>validUntil);
  ids('price-available').hidden=!quote||expired;ids('price-pending').hidden=!!quote&&!expired;
+ let cashNote=ids('special-cash-note');
+ if(quote && Number.isSafeInteger(quote.cashTotal) && quote.cashTotal>0 && quote.cashTotal<quote.total && !expired){
+  if(!cashNote){cashNote=document.createElement('p');cashNote.id='special-cash-note';ids('price-available').append(cashNote);}
+  cashNote.textContent='À vista: '+money(quote.cashTotal);
+ }else if(cashNote){cashNote.remove();}
  if(!quote||expired){for(const id of ['cash-price'])ids(id).textContent='';return;}
  ids('cash-price').textContent=money(quote.total);
 }
